@@ -1,0 +1,3 @@
+- insert:
+    - id: cystinosis-workbench-main
+      name: "@xyb-community/cystinosis-workbench"

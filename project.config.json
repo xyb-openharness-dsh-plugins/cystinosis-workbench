@@ -1,0 +1,17 @@
+{
+  "layoutMode": "business-first",
+  "description": "胱氨酸贮积症患者与家属的本机优先工作台：半胱氨酸与肾功能随访、眼表与畏光记录、磷酸盐与生长营养、药物与依从性记录、就诊准备",
+  "businessWidth": 0.65,
+  "slug": "cystinosis-workbench",
+  "targetUsers": "患儿家长（代记主体）与成年患者",
+  "title": "胱氨酸贮积症患者与家属工作台",
+  "repository": "https://github.com/xyb-openharness-dsh-plugins/cystinosis-workbench",
+  "packageName": "@xyb-community/cystinosis-workbench",
+  "scenario": "记录用药与依从性、生长与化验趋势、眼表症状，复诊前一页整理",
+  "completion": "复诊时能说清用药依从性、生长与肾功能变化",
+  "coreFlow": [
+    "看板看今日用药与下次复查",
+    "记录一次用药/化验/症状",
+    "复诊前生成整理页"
+  ]
+}
