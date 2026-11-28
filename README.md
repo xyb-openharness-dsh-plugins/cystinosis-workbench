@@ -1,8 +1,19 @@
-# 胱氨酸贮积症患者与家属工作台
+# 小胱宝 CystiPal · 胱氨酸贮积症（Cystinosis）家长代记工作台
 
-胱氨酸贮积症患者与家属的本机优先工作台：半胱氨酸与肾功能随访、眼表与畏光记录、磷酸盐与生长营养、药物与依从性记录、就诊准备
+> 罕见病 R3 #21 · Issue #141 续建 ｜ `API_PREFIX = 'cystinosis'` ｜ `PLUGIN_ID = 'cystinosis-main'` ｜ `DB_FILE = 'cystinosis_workbench.sqlite'`
 
-这是接入骨架，尚未实现真实业务。初始化后先将 [项目设计提示词](docs/DESIGN-PROMPT.md) 交给当前Agent；它应展示实际路径并以已有用户/场景/流程素材对齐设计者、研究与取舍原则。癌种项目另有 [完整专用提示词](prompts/NEW-CANCER-WORKBENCH.md)。需求见 [BRIEF](docs/BRIEF.md)，规格见 [SPEC](docs/SPEC.md)，任务见 [TASKS](docs/TASKS.md)；先读 [AGENTS](AGENTS.md)。CLI输出交接与首问，实际对话由Agent接续。
+面向胱氨酸贮积症（Cystinosis；`CTNS` 基因 17p13.2 相关）患儿家长与成年患者的本机优先个人健康工作台。坚持**家长代记视角**与**只记录事实、不替代医生判断**的三层信息边界，覆盖：
+- **CTNS 基因双等位变异档案**：原样抄录 17p13.2 双等位变异位点（如 57-kb 缺失、错义/移码变异）与亲代携带验证原文，不做遗传风险概率计算；
+- **白细胞半胱氨酸（LCL）与 eGFR 肾功能独立双轨**：分别追踪 `nmol ½-cystine/mg protein` 谷值与 eGFR/血肌酐/胱抑素 C，各自归一化展示，不合成「病情评分」；
+- **半胱胺酒石酸盐（Cysteamine）q6h 夜间定时给药打卡与缓释剂切换**：记录速释每 6 小时（含 00:00 夜间槽位）给药偏移、漏服/呕吐原因原文、与进食关系，以及平稳切换至缓释剂（q12h）的随访节点；
+- **半胱胺滴眼液点眼频次与角膜结晶两列并置**：左列记录家长观察的户外畏光/流泪/遮光行为，右列原样抄录裂隙灯/角膜共聚焦显微镜（IVCM）结晶评分与 0.44%/0.37% 滴眼液频次及效期，不写因果推断；
+- **肾性 Fanconi 综合征补充台账与多系统随访**：记录碳酸氢盐、血磷、血钾、24h 尿量及枸橼酸/磷酸盐/钾/骨化三醇补剂，并独立追踪卧位/站位身高拆组、生长激素（rhGH）、甲状腺功能（TSH/FT4）与糖代谢随访。
+
+## 原型与生产架构
+
+- **HTML 交互原型（M0–M2 遗产保留）**：双击 `prototypes/v0.1/index.html` 即可打开（`file://` 下无 `import`、无 `fetch`、无外链），保留完整 5 个核心页签、三套主题与疾病概要四段。
+- **生产工作台规格（M3–M7）**：见 [开发规划 DEV-PLAN.md](docs/DEV-PLAN.md)、[需求 BRIEF.md](docs/BRIEF.md)、[规格 SPEC.md](docs/SPEC.md)、[差异矩阵 DIFF-MATRIX.md](docs/DIFF-MATRIX.md) 与 [数据契约 SCHEMA.md](docs/SCHEMA.md)；先读 [AGENTS.md](AGENTS.md)。
+- **核心数据规模**：25 张 SQLite 表（0 主观判断列）、9 大指标分组共 28 项指标（含 `CORNEAL_CRYSTAL_PHOTOPHOBIA_GRADE`、`FANCONI_TUBULAR_BALANCE_GRADE`、`Q6H_DOSE_TIMING_GRADE` 3 项离散散点 `chartMode: 'dots'`），内置双患儿家长代记 Demo 画像：**王小辰**（2 岁 6 个月 · 速释 q6h 夜间给药与 Fanconi 稳定期）与 **赵小溪**（9 岁 4 个月 · 缓释 q12h 切换与 rhGH/甲状腺多系统随访）。
 
 ## 疾病概要
 

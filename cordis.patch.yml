@@ -1,3 +1,5 @@
 - insert:
-    - id: cystinosis-workbench-main
+    - id: cystinosis-main
       name: "@xyb-community/cystinosis-workbench"
+      config:
+        root: !!js dshHomePath('cystinosis')
